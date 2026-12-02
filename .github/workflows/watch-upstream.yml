@@ -1,7 +1,7 @@
 name: Watch upstream releases
 
-# Opens an issue when silverstripe/silverstripe-framework tags a new 5.4.x release. This branch carries
-# security backports on top of upstream 5.4.30, and sites that use this fork do not receive upstream
+# Opens an issue when silverstripe/silverstripe-mfa tags a new 5.4.x release. This branch carries
+# security fixes on top of upstream 5.4.4, and sites that use this fork do not receive upstream
 # releases (the fork's repository is canonical for the package), so each upstream release has to be
 # merged in here and tagged as <version>-p1 by hand. Scheduled workflows only run from the
 # repository's default branch.
