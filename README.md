@@ -19,14 +19,15 @@ For a CMS 5.4 project. Your `require` section stays as it is: the forks keep the
 
 1. Add this to your project's `composer.json`. Keep all five forks even if the project does not use one of them
    (an unused entry costs nothing), and keep the order: forks first, then the feed, then Packagist.
+   `"no-api": true` reads each fork through git rather than the GitHub API, which needs about two API requests per tag (some 2,800 for the five forks) and runs into the hourly limit in CI.
 
    ```json
    "repositories": [
-       {"type": "vcs", "url": "https://github.com/restruct/silverstripe-framework", "only": ["silverstripe/framework"]},
-       {"type": "vcs", "url": "https://github.com/restruct/silverstripe-versioned", "only": ["silverstripe/versioned"]},
-       {"type": "vcs", "url": "https://github.com/restruct/silverstripe-assets", "only": ["silverstripe/assets"]},
-       {"type": "vcs", "url": "https://github.com/restruct/silverstripe-userforms", "only": ["silverstripe/userforms"]},
-       {"type": "vcs", "url": "https://github.com/restruct/silverstripe-mfa", "only": ["silverstripe/mfa"]},
+       {"type": "vcs", "url": "https://github.com/restruct/silverstripe-framework", "only": ["silverstripe/framework"], "no-api": true},
+       {"type": "vcs", "url": "https://github.com/restruct/silverstripe-versioned", "only": ["silverstripe/versioned"], "no-api": true},
+       {"type": "vcs", "url": "https://github.com/restruct/silverstripe-assets", "only": ["silverstripe/assets"], "no-api": true},
+       {"type": "vcs", "url": "https://github.com/restruct/silverstripe-userforms", "only": ["silverstripe/userforms"], "no-api": true},
+       {"type": "vcs", "url": "https://github.com/restruct/silverstripe-mfa", "only": ["silverstripe/mfa"], "no-api": true},
        {"type": "composer", "url": "https://restruct.github.io/ss5-advisories"},
        {"type": "composer", "url": "https://repo.packagist.org",
         "exclude": ["silverstripe/framework", "silverstripe/versioned", "silverstripe/assets", "silverstripe/userforms", "silverstripe/mfa", "silverstripe/cms"]},
